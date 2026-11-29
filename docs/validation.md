@@ -11,6 +11,8 @@ Version 0.2.2. Observations from release preparation on 2026-10-26 (America/Denv
 - The dependency-free 18-file package validator and Codex Skill Creator's metadata validator passed. The latter used PyYAML only in temporary authoring tools, not as a package dependency.
 - A clean temporary installation copied all seven skill files with identical hashes and full MIT notice. Existing skill and symlink/traversal refusal tests passed.
 
+The checkout portability check used Git with `core.autocrlf=true` on macOS. The temporary copies installed from CRLF-enabled and LF checkouts matched the same release manifest, and both update previews returned `already-current`. Git attributes preserve the released skill bytes, including their LF endings.
+
 ## Conditional and untested behavior
 
 Chat/sidebar/worktree operations require the receiving host's native tools and current access. They are not bundled desktop integrations. A native project-assignment tool accepted an approved action during authoring, but listings did not confirm membership. The operation was not repeated; the user subsequently confirmed the native sidebar showed the intended project assignment. This establishes that one project assignment, not every native action.

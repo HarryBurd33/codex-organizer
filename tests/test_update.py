@@ -34,6 +34,25 @@ class UpdateTests(unittest.TestCase):
         preview = self.preview()
         return m.update(self.source,self.target,self.backups,self.known,True,preview['preview_sha256'])
 
+    @unittest.skipUnless(shutil.which('git'), 'requires Git checkout support')
+    def test_autocrlf_checkout_preserves_skill_file_hashes(self):
+        skills = Path('skills/codex-organizer')
+        repository = self.root/'repository'
+        shutil.copytree(m.ROOT/skills, repository/skills,
+                        ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+        shutil.copy2(m.ROOT/'.gitattributes', repository/'.gitattributes')
+
+        def git(*args):
+            subprocess.run(['git', '-C', str(repository), '-c', 'core.autocrlf=true', *args],
+                           check=True, capture_output=True)
+
+        git('init', '-q')
+        git('add', '.gitattributes', str(skills))
+        checkout = self.root/'checkout'
+        git('checkout-index', '-a', '--prefix='+checkout.as_posix()+'/')
+        self.assertEqual(m.snapshot(m.ROOT/skills, ignore_generated=True)['files'],
+                         m.snapshot(checkout/skills)['files'])
+
     def test_preview_is_read_only(self):
         before = m.snapshot(self.target)
         result = self.preview()
