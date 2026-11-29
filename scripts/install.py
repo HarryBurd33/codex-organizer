@@ -24,14 +24,15 @@ def manifest(source):
     for p in sorted(source.rglob('*')):
         if '__pycache__' in p.parts or p.suffix == '.pyc':
             continue
+        name = p.name.lower()
+        if name.startswith('.env') or name in {'.git', '.checkpoint', '.private', 'auth.json', 'credentials.json'}:
+            raise ValueError('Private state or credential-like files are not skill resources')
         if p.is_symlink():
             raise ValueError('skill contains a symlink: ' + str(p))
         if p.is_dir():
             continue
         if not stat.S_ISREG(p.stat().st_mode):
             raise ValueError('skill contains a non-regular file: ' + str(p))
-        if p.name.startswith('.env') or p.name in {'auth.json', 'credentials.json'}:
-            raise ValueError('credential-like file in skill')
         result[p.relative_to(source).as_posix()] = hashlib.sha256(p.read_bytes()).hexdigest()
     if 'SKILL.md' not in result or 'LICENSE' not in result:
         raise ValueError('source requires SKILL.md and LICENSE')
