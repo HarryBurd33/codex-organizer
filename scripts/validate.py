@@ -10,7 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / 'skills' / 'codex-organizer'
 REQUIRED = {
-    'README.md', 'LICENSE', '.gitignore', '.github/workflows/tests.yml',
+    'README.md', 'LICENSE', '.gitattributes', '.gitignore', '.github/workflows/tests.yml',
     'docs/validation.md', 'docs/provenance.md', 'scripts/install.py', 'scripts/validate.py',
     'tests/test_inventory.py', 'tests/test_file_actions.py', 'tests/test_install.py',
     'scripts/audit_sources.py', 'tests/test_audit_sources.py',

@@ -74,6 +74,9 @@ def snapshot(root, ignore_generated=False):
                'inode': s.st_ino, 'device': s.st_dev, 'mtime': s.st_mtime_ns,
                'kind': 'dir' if path.is_dir() else 'file', 'links': s.st_nlink,
                'flags': getattr(s, 'st_flags', 0)}
+        if ignore_generated and row['kind'] == 'dir':
+            # Ignored cache entries can change these even when the reviewed tree agrees.
+            del row['mtime'], row['links']
         if row['kind'] == 'file':
             content = path.read_bytes(); after = path.stat()
             if (s.st_ino, s.st_size, s.st_mtime_ns) != (after.st_ino, after.st_size, after.st_mtime_ns):

@@ -1,0 +1,2 @@
+# The updater compares installed skill resources with exact release digests.
+/skills/codex-organizer/** text=auto eol=lf

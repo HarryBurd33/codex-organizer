@@ -49,6 +49,18 @@ class InstallTests(unittest.TestCase):
         with self.assertRaises(ValueError): installer.install(self.source, self.dest)
         self.assertFalse(self.dest.exists())
 
+    def test_private_state_and_credentials_are_refused_before_installation(self):
+        for name in ('.git', '.checkpoint', '.private', '.ENV.DEVELOPMENT', 'Credentials.json'):
+            with self.subTest(name=name):
+                private = self.source / name
+                private.mkdir()
+                try:
+                    with self.assertRaisesRegex(ValueError, 'Private state or credential-like'):
+                        installer.install(self.source, self.dest)
+                    self.assertFalse(self.dest.exists())
+                finally:
+                    private.rmdir()
+
     def test_generated_caches_are_not_installed(self):
         cache = self.source / '__pycache__'; cache.mkdir()
         (cache / 'x.pyc').write_bytes(b'generated')
