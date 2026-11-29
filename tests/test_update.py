@@ -79,6 +79,16 @@ class UpdateTests(unittest.TestCase):
             m.update(self.source,self.target,self.backups,self.known,True,preview['preview_sha256'])
         self.assertEqual(m.snapshot(self.target),self.old)
 
+    def test_generated_cache_creation_does_not_invalidate_reviewed_source(self):
+        preview = self.preview()
+        cache = self.source/'__pycache__'
+        cache.mkdir()
+        (cache/'ordinary.cpython-315.pyc').write_bytes(b'synthetic cache')
+        result = m.update(self.source,self.target,self.backups,self.known,True,preview['preview_sha256'])
+        self.assertEqual(result['action'],'updated')
+        self.assertFalse((self.target/'__pycache__').exists())
+        self.assertEqual(m.snapshot(self.target)['files'], preview['source_snapshot']['files'])
+
     def test_installed_edit_after_preview_refuses(self):
         preview = self.preview(); (self.target/'LICENSE').write_text('personal notice')
         with self.assertRaises(ValueError):
