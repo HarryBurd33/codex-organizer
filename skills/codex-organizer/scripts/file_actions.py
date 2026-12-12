@@ -50,6 +50,8 @@ def _path(value, receipt=False):
     if not raw or "\x00" in raw or ".." in Path(raw).parts:
         raise SafetyError("Empty, NUL, and parent-traversal paths are refused")
     path = Path(os.path.abspath(os.path.expanduser(raw)))
+    if path.name.casefold().endswith("-journal"):
+        raise SafetyError("Protected SQLite rollback journal path: {}".format(path))
     for part in path.parts:
         lower = part.casefold()
         protected = PROTECTED - ({".private"} if receipt else set())

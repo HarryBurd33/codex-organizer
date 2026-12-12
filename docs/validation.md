@@ -1,5 +1,13 @@
 # Validation and claims
 
+## 0.2.3 SQLite rollback journal protection
+
+The survey skips rollback journals by their `-journal` suffix, including for databases with no extension. The file helper refuses that suffix for source, destination and receipt filenames. Suffix checks are case-insensitive. Ordinary directories such as `work-journal` remain surveyable and can contain file-action targets.
+
+All 104 tests passed on macOS with Python 3.13.9 and 3.15.0, and the 24-file package validator passed. Before the fix, the regression tests reproduced the survey and preview failures. Afterward, three real SQLite transactions in temporary fixtures verified that the survey skipped their journals, the preview refused them, and rollback still restored the original values. All seven 0.2.3 payload hashes matched the release manifest, and an update preview recognized a synthetic 0.2.2 target and preserved its bytes.
+
+## 0.2.2 release preparation
+
 Version 0.2.2. Observations from release preparation on 2026-10-26 (America/Denver).
 
 ## Executed checks

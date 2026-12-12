@@ -44,11 +44,19 @@ class SurveyTests(unittest.TestCase):
         self.assertFalse(result['complete_for_selected_root'])
 
     def test_database_sidecars_are_not_candidates(self):
-        for name in ['state.sqlite3-wal', 'state.sqlite3-shm', 'state.db-wal']:
+        for name in ['state.sqlite3-wal', 'state.sqlite3-shm', 'state.db-wal',
+                     'state.sqlite3-journal', 'state.db-journal', 'STATE-JOURNAL']:
             (self.root / name).write_text('synthetic sidecar')
         result = inventory.survey(self.root)
         self.assertEqual(result['entries'], [])
-        self.assertEqual(len(result['skipped']), 3)
+        self.assertEqual(len(result['skipped']), 6)
+
+    def test_ordinary_directory_ending_in_journal_remains_surveyable(self):
+        folder = self.root / 'work-journal'
+        folder.mkdir()
+        (folder / 'notes.txt').write_text('ordinary notes')
+        self.assertEqual(inventory.survey(folder)['entries'][0]['path'], 'notes.txt')
+        self.assertIn('work-journal/notes.txt', [row['path'] for row in inventory.survey(self.root)['entries']])
 
     def test_symlink_not_followed(self):
         target = Path(self.tmp.name) / 'outside'; target.mkdir()

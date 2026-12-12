@@ -4,7 +4,7 @@ The helper requires Python 3.9+ and POSIX hard-link support (tested platforms an
 
 A cleanup request is not consent to mutate. Show an exact source/destination and recoverability, obtain the current item decision, and check content/references before calling an apply command. User-approved archive and receipt directories must already exist. Do not store run records inside the installed skill. Commands below use synthetic absolute paths; replace them with the approved paths.
 
-The survey excludes credential/recovery stores such as .gnupg, secrets and .checkpoints as well as database sidecars. Skipped metadata remains unknown. The action helper is deliberately stricter for all paths beneath .codex; the survey's explicit user-project exception does not permit file mutations there through this helper.
+The survey excludes credential/recovery stores such as .gnupg, secrets and .checkpoints as well as database sidecars. It skips files ending in `-journal`, including journals for databases with no extension. The file helper refuses that suffix for source, destination and receipt filenames. Skipped metadata remains unknown. The action helper treats all paths beneath .codex as protected, including the user-project paths that the survey can inspect.
 
 ```sh
 python3 scripts/file_actions.py preview --source /project/notes-copy.md --destination /project/Archive/notes-copy.md

@@ -193,6 +193,26 @@ class FileActionsTests(unittest.TestCase):
                 with self.subTest(name=name, item=item), self.assertRaises(actions.SafetyError):
                     self.move(**item)
 
+    def test_rollback_journal_refused_as_source_destination_or_receipt(self):
+        journal = self.root / "state.sqlite3-journal"
+        journal.write_bytes(b"synthetic rollback journal")
+        with self.assertRaisesRegex(actions.SafetyError, "rollback journal"):
+            actions.preview_move(journal, self.destination)
+        for item in ({"destination": self.archive / "state.db-journal"},
+                     {"record": self.root / "STATE-JOURNAL"}):
+            with self.subTest(item=item), self.assertRaisesRegex(actions.SafetyError, "rollback journal"):
+                self.move(**item)
+        self.assertEqual(journal.read_bytes(), b"synthetic rollback journal")
+        self.assertEqual(hashlib.sha256(self.source.read_bytes()).hexdigest(), self.digest)
+        self.assertFalse(self.receipt.exists())
+        self.assertFalse((self.root / "STATE-JOURNAL").exists())
+        self.assertEqual(list(self.archive.iterdir()), [])
+
+    def test_ordinary_directory_ending_in_journal_allows_file_preview(self):
+        folder = self.root / "work-journal"
+        folder.mkdir()
+        self.assertFalse(actions.preview_move(self.source, folder / "notes.txt")["writes"])
+
     def test_managed_worktree_ancestor_refused_for_all_paths(self):
         managed = self.root / "managed"
         managed.mkdir()

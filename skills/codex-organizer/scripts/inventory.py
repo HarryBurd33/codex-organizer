@@ -65,10 +65,12 @@ def survey(root, max_entries=500, max_depth=3, max_seconds=10):
                     rel = str(Path(item.path).relative_to(root))
                     try:
                         info = item.stat(follow_symlinks=False)
-                        if stat.S_ISLNK(info.st_mode) or protected(item.name):
-                            result['skipped'].append({'path': rel, 'reason': 'symlink' if stat.S_ISLNK(info.st_mode) else 'protected-or-generated'})
-                            continue
                         is_dir = stat.S_ISDIR(info.st_mode)
+                        is_link = stat.S_ISLNK(info.st_mode)
+                        is_journal = not is_dir and item.name.casefold().endswith('-journal')
+                        if is_link or is_journal or protected(item.name):
+                            result['skipped'].append({'path': rel, 'reason': 'symlink' if is_link else 'protected-or-generated'})
+                            continue
                         kind = 'directory' if is_dir else 'file' if stat.S_ISREG(info.st_mode) else 'special'
                         result['entries'].append({'path': rel, 'type': kind,
                             'size_bytes': info.st_size if kind == 'file' else None,
