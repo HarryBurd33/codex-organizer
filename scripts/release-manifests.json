@@ -9,6 +9,15 @@
       "agents/openai.yaml": "4b0ef808491f0ffbb12418252d69e0acab5819ec2ee84cbbe93a9fbfe22bfded",
       "scripts/file_actions.py": "51913b7e4caa1b25a0162944449496dd48b6cdd7bcc854cbd2bf80b5ff868fbb",
       "scripts/inventory.py": "331772e0ee7d69ab0cb0a7d28f4d8e9a2cb785d8b07a6b7d4d501ffca5f2507e"
+    },
+    "0.2.3": {
+      "LICENSE": "747b45fb70bbc46628a8a6b642f3c1283899f54b16f83398b527d96492d364ae",
+      "SKILL.md": "653424a2d6360f71423c1b104fa722f49c038f75c296bc20573685a3111469b5",
+      "references/codex.md": "747d560a0b8219d392cad3c3e6cc7f27318568245434ff7e5c10bb0ef00f8cd6",
+      "references/file-actions.md": "e018dd140f0527c828760d615c3b44c8ae2a7cbe16e53973f5ff64fdbf88004d",
+      "agents/openai.yaml": "4b0ef808491f0ffbb12418252d69e0acab5819ec2ee84cbbe93a9fbfe22bfded",
+      "scripts/file_actions.py": "a2991fa442d1ec3677412e5a937df130431a9474250220ff9012db9660d4f552",
+      "scripts/inventory.py": "a0ab3c4a8a68b8ae5155592476860eb7de6973f662c5887d9f60565b8de2bd37"
     }
   }
 }

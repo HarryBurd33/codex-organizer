@@ -3,7 +3,7 @@ name: codex-organizer
 description: Review and organize Codex project files, worktrees, chats and sidebar with item-by-item keep, move, recoverable archive or explain decisions. Use for requested cleanup or organization; a review alone never authorizes changes.
 license: MIT
 metadata:
-  version: "0.2.2"
+  version: "0.2.3"
 ---
 
 # Codex Organizer
